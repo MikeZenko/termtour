@@ -1,0 +1,33 @@
+{
+  "commands": {
+    "git status --short": {
+      "steps": [
+        {
+          "output": " \u001b[31mM\u001b[m theme.ts\n\u001b[31m??\u001b[m settings.yml"
+        }
+      ],
+      "exitCode": 0
+    },
+    "git diff": {
+      "steps": [
+        {
+          "output": "\u001b[1mdiff --git a/theme.ts b/theme.ts\u001b[m\n\u001b[1mindex 10bdd40..453a0e7 100644\u001b[m\n\u001b[1m--- a/theme.ts\u001b[m\n\u001b[1m+++ b/theme.ts\u001b[m\n\u001b[36m@@ -1,4 +1,4 @@\u001b[m\n export const theme = {\u001b[m\n\u001b[31m-  accent: \"blue\",\u001b[m\n\u001b[31m-  prompt: \"$\",\u001b[m\n\u001b[32m+\u001b[m\u001b[32m  accent: \"lime\",\u001b[m\n\u001b[32m+\u001b[m\u001b[32m  prompt: \"❯\",\u001b[m\n };\u001b[m"
+        }
+      ],
+      "exitCode": 0
+    },
+    "git log --oneline": {
+      "steps": [
+        {
+          "output": "\u001b[33mcc15773\u001b[m Add terminal colors\n\u001b[33m0261550\u001b[m Start a small CLI"
+        }
+      ],
+      "exitCode": 0
+    }
+  },
+  "tour": [
+    "git status --short",
+    "git diff",
+    "git log --oneline"
+  ]
+}

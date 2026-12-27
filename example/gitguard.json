@@ -1,0 +1,37 @@
+{
+  "commands": {
+    "gitguard --version": {
+      "steps": [
+        {
+          "output": "gitguard \u001b[1;36m0.1\u001b[0m.\u001b[1;36m0\u001b[0m"
+        }
+      ],
+      "exitCode": 0
+    },
+    "gitguard scan https://github.com/octocat/Hello-World": {
+      "steps": [
+        {
+          "spinner": "Cloning repository…",
+          "ms": 2200
+        },
+        {
+          "output": "\u001b[1;36m🛡  \u001b[0m\u001b[1;37mGitGuard\u001b[0m\u001b[2m  ·  secret scan report\u001b[0m \u001b[36m─────────────────────────────────────────────────────────\u001b[0m\n\u001b[32m╭──────────────────────────────────────────────────────────────────────────────────────────╮\u001b[0m\n\u001b[32m│\u001b[0m                                                                                          \u001b[32m│\u001b[0m\n\u001b[32m│\u001b[0m                                  \u001b[1;32m✓ No secrets detected\u001b[0m                                   \u001b[32m│\u001b[0m\n\u001b[32m│\u001b[0m                                 \u001b[2m1 files scanned · 0.00s\u001b[0m                                  \u001b[32m│\u001b[0m\n\u001b[32m│\u001b[0m                                                                                          \u001b[32m│\u001b[0m\n\u001b[32m╰──────────────────────────────────────────────────────────────────────────────────────────╯\u001b[0m"
+        }
+      ],
+      "exitCode": 0
+    },
+    "gitguard scan ./does-not-exist": {
+      "steps": [
+        {
+          "output": "\u001b[31m╭─\u001b[0m\u001b[31m \u001b[0m\u001b[1;31mGitGuard error\u001b[0m\u001b[31m \u001b[0m\u001b[31m────────────────────────────────────────────────────────────────────────\u001b[0m\u001b[31m─╮\u001b[0m\n\u001b[31m│\u001b[0m                                                                                          \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m  \u001b[1;31m✗ Target does not exist: ./does-not-exist\u001b[0m                                               \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m                                                                                          \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m  \u001b[1mTry this:\u001b[0m                                                                               \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m    \u001b[36m→\u001b[0m Check the path for typos                                                            \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m    \u001b[36m→\u001b[0m Pass a file, a folder, a .zip file, or a GitHub URL                                 \u001b[31m│\u001b[0m\n\u001b[31m│\u001b[0m                                                                                          \u001b[31m│\u001b[0m\n\u001b[31m╰──────────────────────────────────────────────────────────────────────────────────────────╯\u001b[0m"
+        }
+      ],
+      "exitCode": 2
+    }
+  },
+  "tour": [
+    "gitguard --version",
+    "gitguard scan https://github.com/octocat/Hello-World",
+    "gitguard scan ./does-not-exist"
+  ]
+}

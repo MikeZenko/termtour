@@ -1,0 +1,189 @@
+.termtour {
+  --tt-accent: #c3f779;
+  --tt-bg: #171a1d;
+  --tt-muted: #a1a9b0;
+  --tt-line: #34383c;
+  --tt-height: 20rem;
+  color-scheme: dark;
+  background: var(--tt-bg);
+  color: #edf0ef;
+  border: 1px solid var(--tt-line);
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: left;
+  font:
+    14px/1.55 "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    monospace;
+}
+.termtour * {
+  box-sizing: border-box;
+}
+.termtour button {
+  border: none;
+  border-radius: 6px;
+  color: var(--tt-muted);
+  background: transparent;
+  padding: 5px 9px;
+  font: inherit;
+  cursor: pointer;
+}
+.termtour button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.termtour button:focus-visible {
+  outline: 2px solid var(--tt-accent);
+}
+.termtour button:hover:not(:disabled) {
+  background: #ffffff12;
+  color: white;
+}
+.termtour .tt-bar,
+.termtour .tt-bottom {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 10px 12px 10px 20px;
+  color: var(--tt-muted);
+}
+.termtour .tt-bar {
+  background: #ffffff04;
+  border-bottom: 1px solid var(--tt-line);
+  font:
+    500 13px/1.5 system-ui,
+    sans-serif;
+}
+.tt-bar strong {
+  margin-right: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #f2f4f5;
+}
+.tt-bar strong span {
+  color: var(--tt-accent);
+  margin-right: 8px;
+  font: bold 14px monospace;
+}
+.tt-screen {
+  height: var(--tt-height);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 18px 20px;
+  cursor: text;
+  overflow-wrap: anywhere;
+}
+.termtour .tt-output {
+  font: inherit;
+  color: inherit;
+  background: none;
+  white-space: pre;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  border: 0;
+  padding: 0;
+  margin: 4px 0;
+}
+.tt-command,
+.tt-prompt {
+  font-weight: 600;
+}
+.tt-command {
+  white-space: pre-wrap;
+}
+.tt-command:not(:first-child),
+.tt-screen [role="log"]:not(:empty) ~ .tt-prompt {
+  margin-top: 14px;
+}
+.tt-command > span,
+.tt-prompt > span {
+  color: var(--tt-accent);
+}
+.tt-status {
+  color: #ff958b;
+}
+.tt-prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tt-prompt[aria-busy="true"] {
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+}
+.termtour .tt-prompt input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 3px 0;
+  font: inherit;
+  color: inherit;
+  outline: 0;
+  caret-color: var(--tt-accent);
+}
+.tt-prompt input::placeholder {
+  color: var(--tt-muted);
+  opacity: 1;
+  font-weight: 400;
+}
+.tt-prompt:focus-within > span {
+  text-shadow: 0 0 10px var(--tt-accent);
+}
+.termtour .tt-prompt button {
+  border: 1px solid var(--tt-line);
+  line-height: 1;
+}
+.tt-busy {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--tt-muted);
+}
+.tt-busy::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--tt-line);
+  border-top-color: var(--tt-accent);
+  border-radius: 50%;
+  animation: tt-spin 0.7s linear infinite;
+}
+@keyframes tt-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-busy::before {
+    animation: none;
+  }
+}
+.termtour .tt-bottom {
+  border-top: 1px solid var(--tt-line);
+  min-height: 54px;
+  font-size: 12px;
+}
+.tt-bottom > span:first-child {
+  flex: none;
+  margin-right: auto;
+}
+.termtour .tt-bottom button {
+  background: #ffffff0c;
+  color: #eff2ec;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tt-bottom button span {
+  color: var(--tt-accent);
+}
+@media (pointer: coarse) {
+  .termtour .tt-prompt input {
+    font-size: 16px;
+  }
+}

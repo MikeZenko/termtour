@@ -1,0 +1,6 @@
+node_modules/
+dist/
+example/app.js
+*.tgz
+.DS_Store
+.env*
